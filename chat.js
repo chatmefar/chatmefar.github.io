@@ -27,7 +27,14 @@ let blockedSet = new Set(JSON.parse(localStorage.getItem("rcw_blocked") || "[]")
 
 // WebRTC
 let pc = null, localStream = null;
-const ICE = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }] };
+const ICE = { iceServers: [
+  { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
+  // Free TURN relay (Open Relay Project) — needed on many mobile/4G networks
+  // where a direct peer connection is blocked. Free service, no sign-up.
+  { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
+  { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
+  { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
+] };
 
 function listen(unsub){ listeners.push(unsub); return unsub; }
 function clearListeners(){ listeners.forEach(u => { try{ u(); }catch(e){} }); listeners = []; }
@@ -69,7 +76,7 @@ async function joinQueue(){
   listen(onValue(ref(db, "matches/" + uid), (snap) => {
     if (!searching) return;
     const rid = snap.val();
-    if (rid) enterRoom(rid, false);
+    if (rid && typeof rid === "string" && rid.startsWith("room_")) enterRoom(rid, false);
   }));
   tryMatch();
 }
