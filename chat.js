@@ -76,6 +76,7 @@ async function joinQueue(){
 
 async function tryMatch(){
   if (!searching) return;
+  try {
   const snap = await get(ref(db, "queue/" + mode));
   if (!snap.exists()) return;
   const now = Date.now();
@@ -98,6 +99,7 @@ async function tryMatch(){
     enterRoom(rid, true);
     return;
   }
+  } catch(e) { /* keep retrying below */ }
   // nobody yet — retry quietly while searching
   setTimeout(() => { if (searching && !roomId) tryMatch(); }, 2500);
 }
@@ -124,11 +126,17 @@ async function enterRoom(rid, caller){
   UI.clearMessages();
   UI.sysMsg(mode === "video" ? "You are now video chatting with a random stranger. Say hi! 👋" : "You are now chatting with a random stranger. Say hi! 👋");
 
-  // partner presence in the room (detect leaving)
+  // partner presence in the room (detect leaving).
+  // Only treat the partner as "left" after we have SEEN them present —
+  // the listener fires immediately with the current (often empty) value,
+  // which used to end every chat instantly.
+  let partnerSeen = false;
   const mySeat = ref(db, "rooms/" + rid + "/online/" + uid);
   set(mySeat, true); onDisconnect(mySeat).remove();
   listen(onValue(ref(db, "rooms/" + rid + "/online/" + partnerId), (s) => {
-    if (roomId === rid && !s.exists()) partnerLeft(false);
+    if (roomId !== rid) return;
+    if (s.exists()) partnerSeen = true;
+    else if (partnerSeen) partnerLeft(false);
   }));
   // messages
   listen(onChildAdded(ref(db, "rooms/" + rid + "/messages"), (s) => {

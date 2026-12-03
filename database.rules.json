@@ -2,7 +2,9 @@
   "rules": {
     "presence": {
       ".read": true,
-      "$uid": { ".write": "auth != null && auth.uid === $uid" }
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
     },
     "queue": {
       ".read": "auth != null",
@@ -10,7 +12,7 @@
     },
     "matches": {
       "$uid": {
-        ".read": "auth != null && auth.uid === $uid",
+        ".read": "auth != null",
         ".write": "auth != null"
       }
     },
@@ -25,7 +27,10 @@
         }
       }
     },
-    "reports": { ".read": false, ".write": "auth != null" },
+    "reports": {
+      ".read": false,
+      ".write": "auth != null"
+    },
     "blocks": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
