@@ -1,14 +1,10 @@
-// ============================================================
-// Random Chat World — Firebase configuration
-// Phase 2 will paste the real config from the Firebase console.
-// Until then the site runs in "setup needed" mode: the design is
-// fully visible, and Start buttons explain that Firebase is not
-// connected yet. NO fake users, NO fake chat.
-// ============================================================
+// Random Chat World — Firebase configuration (project: random-chat-world)
 window.RCW_FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://PASTE_YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "PASTE_YOUR_PROJECT",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyBTAGRUp-iP5CHR0t9ez7mVq3_dP-9p6Is",
+  authDomain: "random-chat-world.firebaseapp.com",
+  databaseURL: "https://random-chat-world-default-rtdb.firebaseio.com",
+  projectId: "random-chat-world",
+  storageBucket: "random-chat-world.firebasestorage.app",
+  messagingSenderId: "713293023130",
+  appId: "1:713293023130:web:91157d930e351a0046dc23"
 };

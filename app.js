@@ -10,6 +10,7 @@
 const $ = (id) => document.getElementById(id);
 const views = { home: $("homeView"), search: $("searchView"), chat: $("chatView") };
 function show(name){ for (const k in views) views[k].classList.toggle("active", k === name); }
+function addMsg(text, who){ const d = document.createElement("div"); d.className = "msg " + who; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
 function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false; setTimeout(()=> t.hidden = true, 3400); }
 
 const cfg = window.RCW_FIREBASE_CONFIG || {};
@@ -40,6 +41,7 @@ $("cancelSearchBtn").onclick = () => { if (typeof window.RCW_cancelMatching === 
 
 // ---- Chat UI (events wired for real in Phase 3; guards keep them honest) ----
 const input = $("msgInput"), msgs = $("messages");
+window.RCW_UI = { show, sysMsg, addMsg, toast, clearMessages: () => { msgs.innerHTML = ""; } };
 function sysMsg(text){ const d = document.createElement("div"); d.className = "msg sys"; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
 function send(){
   const text = input.value.trim();

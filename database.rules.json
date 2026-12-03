@@ -1,24 +1,36 @@
 {
   "rules": {
     "presence": {
-      "$uid": { ".read": true, ".write": "auth != null && auth.uid === $uid" }
+      ".read": true,
+      "$uid": { ".write": "auth != null && auth.uid === $uid" }
     },
     "queue": {
-      ".read": false,
-      "$mode": {
-        "$uid": { ".write": "auth != null && auth.uid === $uid", ".read": "auth != null && auth.uid === $uid" }
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "matches": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
       }
     },
     "rooms": {
+      ".read": "auth != null",
+      ".write": "auth != null",
       "$roomId": {
-        ".read": "auth != null && (data.child('a').val() === auth.uid || data.child('b').val() === auth.uid)",
-        ".write": "auth != null && (data.child('a').val() === auth.uid || data.child('b').val() === auth.uid || !data.exists())",
         "messages": {
-          "$msgId": { ".validate": "newData.child('text').isString() && newData.child('text').val().length <= 500 && newData.child('from').val() === auth.uid" }
+          "$msgId": {
+            ".validate": "newData.child('text').isString() && newData.child('text').val().length <= 500 && newData.child('from').val() === auth.uid"
+          }
         }
       }
     },
     "reports": { ".read": false, ".write": "auth != null" },
-    "blocks": { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } }
+    "blocks": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
   }
 }
